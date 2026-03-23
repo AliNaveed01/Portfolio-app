@@ -1,0 +1,164 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 222 25% 6%;
+    --foreground: 210 20% 95%;
+
+    --card: 222 22% 10%;
+    --card-foreground: 210 20% 95%;
+
+    --popover: 222 22% 10%;
+    --popover-foreground: 210 20% 95%;
+
+    --primary: 160 60% 45%;
+    --primary-foreground: 222 25% 6%;
+
+    --secondary: 32 80% 58%;
+    --secondary-foreground: 222 25% 6%;
+
+    --muted: 222 18% 14%;
+    --muted-foreground: 218 14% 55%;
+
+    --accent: 32 80% 58%;
+    --accent-foreground: 222 25% 6%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 222 16% 16%;
+    --input: 222 16% 16%;
+    --ring: 160 60% 45%;
+
+    --radius: 0.75rem;
+
+    --gradient-primary: linear-gradient(135deg, hsl(160, 60%, 45%), hsl(190, 65%, 48%));
+    --gradient-accent: linear-gradient(135deg, hsl(32, 80%, 58%), hsl(16, 75%, 52%));
+    --gradient-warm: linear-gradient(135deg, hsl(32, 80%, 58%), hsl(160, 60%, 45%));
+    --gradient-neon: linear-gradient(135deg, hsl(160, 60%, 45%), hsl(190, 65%, 48%));
+    --gradient-subtle: linear-gradient(135deg, hsl(222, 22%, 10%), hsl(222, 22%, 14%));
+
+    --sidebar-background: 222 22% 9%;
+    --sidebar-foreground: 210 20% 95%;
+    --sidebar-primary: 160 60% 45%;
+    --sidebar-primary-foreground: 222 25% 6%;
+    --sidebar-accent: 222 18% 14%;
+    --sidebar-accent-foreground: 210 20% 95%;
+    --sidebar-border: 222 16% 16%;
+    --sidebar-ring: 160 60% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Space Grotesk', sans-serif;
+  }
+  ::selection {
+    background: hsl(160 60% 45% / 0.25);
+    color: hsl(210 20% 95%);
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-primary);
+  }
+  .text-gradient-accent {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-accent);
+  }
+  .text-gradient-neon {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-neon);
+  }
+  .bg-gradient-primary {
+    background-image: var(--gradient-primary);
+  }
+  .bg-gradient-accent {
+    background-image: var(--gradient-accent);
+  }
+  .bg-gradient-warm {
+    background-image: var(--gradient-warm);
+  }
+  .bg-gradient-neon {
+    background-image: var(--gradient-neon);
+  }
+
+  .glass {
+    @apply bg-card/50 backdrop-blur-xl border border-border/40;
+  }
+  .glass-strong {
+    @apply bg-card/70 backdrop-blur-2xl border border-border/50;
+  }
+
+  .glow-primary {
+    box-shadow: 0 0 40px -8px hsl(160 60% 45% / 0.2), 0 0 12px -4px hsl(160 60% 45% / 0.1);
+  }
+  .glow-accent {
+    box-shadow: 0 0 40px -8px hsl(32 80% 58% / 0.2), 0 0 12px -4px hsl(32 80% 58% / 0.1);
+  }
+  .glow-secondary {
+    box-shadow: 0 0 40px -8px hsl(190 65% 48% / 0.2);
+  }
+
+  .gradient-border {
+    position: relative;
+    background: hsl(var(--card));
+    border: 1px solid transparent;
+    background-clip: padding-box;
+  }
+  .gradient-border::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    background: var(--gradient-primary);
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+  .gradient-border:hover::before {
+    opacity: 1;
+  }
+
+  .mesh-bg {
+    background-image:
+      radial-gradient(at 15% 25%, hsl(160 60% 45% / 0.06) 0px, transparent 50%),
+      radial-gradient(at 85% 15%, hsl(190 65% 48% / 0.04) 0px, transparent 50%),
+      radial-gradient(at 50% 80%, hsl(32 80% 58% / 0.03) 0px, transparent 50%);
+  }
+
+  .dot-grid {
+    background-image: radial-gradient(hsl(var(--border)) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+
+  .section-divider {
+    @apply w-full h-px;
+    background: linear-gradient(90deg, transparent, hsl(var(--border)), transparent);
+  }
+}
+
+@layer components {
+  .section-heading {
+    @apply text-xs font-semibold tracking-[0.2em] uppercase text-primary mb-3;
+    letter-spacing: 0.2em;
+  }
+  .page-title {
+    @apply font-display text-4xl md:text-5xl font-bold mb-4;
+  }
+}
